@@ -1,5 +1,5 @@
 // Backend API URL
-const DEFAULT_API_URL = "http://localhost:3010/api/summarize";
+const DEFAULT_API_URL = "https://extension-one-delta.vercel.app/api/summarize";
 // Max characters to send to backend (to avoid token limits)
 const MAX_TEXT_LENGTH = 8000;
 
