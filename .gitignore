@@ -6,4 +6,5 @@ backend/server_err.txt
 backend/server_err2.txt
 .DS_Store
 .idea/
-.vscode/
+config.bat
+node_modules

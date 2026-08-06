@@ -4,7 +4,6 @@ require("dotenv").config();
 async function run() {
   const apiKey = process.env.GEMINI_API_KEY;
   const modelName = process.env.GEMINI_MODEL || "gemini-flash-latest";
-  console.log("API Key:", apiKey);
   console.log("Model:", modelName);
 
   try {

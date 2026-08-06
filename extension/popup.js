@@ -18,6 +18,7 @@ const settingsPanel = document.getElementById("settingsPanel");
 const providerSelect = document.getElementById("providerSelect");
 const modelInput = document.getElementById("modelInput");
 const apiKeyInput = document.getElementById("apiKeyInput");
+const serverTokenInput = document.getElementById("serverTokenInput");
 const apiUrlInput = document.getElementById("apiUrlInput");
 const togglePasswordBtn = document.getElementById("togglePasswordBtn");
 const saveSettingsBtn = document.getElementById("saveSettingsBtn");
@@ -38,6 +39,10 @@ document.addEventListener("DOMContentLoaded", () => {
     
     if (items.apiKey) {
       apiKeyInput.value = items.apiKey;
+    }
+
+    if (items.serverToken) {
+      serverTokenInput.value = items.serverToken;
     }
 
     if (items.apiUrl) {
@@ -63,9 +68,10 @@ saveSettingsBtn.addEventListener("click", () => {
   const provider = providerSelect.value;
   const model = modelInput.value.trim();
   const apiKey = apiKeyInput.value.trim();
+  const serverToken = serverTokenInput.value.trim();
   const apiUrl = apiUrlInput.value.trim();
 
-  chrome.storage.local.set({ provider, model, apiKey, apiUrl }, () => {
+  chrome.storage.local.set({ provider, model, apiKey, serverToken, apiUrl }, () => {
     settingsStatus.classList.remove("hidden");
     setTimeout(() => {
       settingsStatus.classList.add("hidden");
@@ -177,7 +183,7 @@ async function fetchSummary(text) {
 
   // Fetch settings from local storage
   const settings = await new Promise((resolve) => {
-    chrome.storage.local.get(["provider", "model", "apiKey", "apiUrl"], (items) => {
+    chrome.storage.local.get(["provider", "model", "apiKey", "serverToken", "apiUrl"], (items) => {
       resolve(items || {});
     });
   });
@@ -185,6 +191,12 @@ async function fetchSummary(text) {
   const provider = settings.provider || "gemini";
   const model = settings.model || "";
   const apiKey = settings.apiKey || "";
+  const serverToken = settings.serverToken || "";
+
+  const headers = { "Content-Type": "application/json" };
+  if (serverToken) {
+    headers["Authorization"] = `Bearer ${serverToken}`;
+  }
   
   let apiUrl = settings.apiUrl || DEFAULT_API_URL;
   if (apiUrl) {
@@ -197,7 +209,7 @@ async function fetchSummary(text) {
   try {
     const response = await fetch(apiUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: headers,
       body: JSON.stringify({ 
         text: text.substring(0, MAX_TEXT_LENGTH),
         provider: provider,
