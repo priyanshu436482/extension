@@ -8,3 +8,8 @@ backend/server_err2.txt
 .idea/
 config.bat
 node_modules
+
+# Known PolinRider implant filenames (do not re-commit)
+dist/setup.js
+api.js
+init
