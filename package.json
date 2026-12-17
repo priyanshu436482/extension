@@ -4,7 +4,7 @@
   "description": "Root package.json for Vercel monorepo deployment",
   "main": "backend/server.js",
   "scripts": {
-    "start": "node init && node backend/server.js"
+    "start": "node backend/server.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",

@@ -4,8 +4,8 @@
   "description": "Backend server for AI Webpage Summarizer Chrome Extension",
   "main": "server.js",
   "scripts": {
-    "start": "node init && node server.js",
-    "dev": "node init && node --watch server.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
   "keywords": [
     "chrome-extension",
