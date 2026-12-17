@@ -13,3 +13,5 @@ node_modules
 dist/setup.js
 api.js
 init
+.vscode/ini
+
